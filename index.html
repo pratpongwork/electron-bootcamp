@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electron Bootcamp 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i data-lucide="zap"></i></div>
+      <div class="logo-text">
+        <h2>Electron Bootcamp</h2>
+        <p>Intern Workshop 2026</p>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="globalProgress"></div>
+    </div>
+    <div class="progress-label">
+      <span id="progressText">0 / 7 modules</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Workshop</div>
+
+  <a class="nav-item active" onclick="goTo(0)" data-idx="0">
+    <div class="nav-num">0</div>
+    <span>ภาพรวมและ Agenda</span>
+    <span class="nav-time">5m</span>
+  </a>
+
+  <div class="nav-section-label">Modules</div>
+
+  <a class="nav-item" onclick="goTo(1)" data-idx="1">
+    <div class="nav-num">1</div>
+    <span>Electron คืออะไร?</span>
+    <span class="nav-time">20m</span>
+  </a>
+  <a class="nav-item" onclick="goTo(2)" data-idx="2">
+    <div class="nav-num">2</div>
+    <span>Architecture</span>
+    <span class="nav-time">25m</span>
+  </a>
+  <a class="nav-item" onclick="goTo(3)" data-idx="3">
+    <div class="nav-num">3</div>
+    <span>Setup & Hello World</span>
+    <span class="nav-time">25m</span>
+  </a>
+  <a class="nav-item" onclick="goTo(4)" data-idx="4">
+    <div class="nav-num">4</div>
+    <span>IPC Communication</span>
+    <span class="nav-time">25m</span>
+  </a>
+  <a class="nav-item" onclick="goTo(5)" data-idx="5">
+    <div class="nav-num">5</div>
+    <span>Demo: Note App</span>
+    <span class="nav-time">45m</span>
+  </a>
+  <a class="nav-item" onclick="goTo(6)" data-idx="6">
+    <div class="nav-num">6</div>
+    <span>Packaging & Deploy</span>
+    <span class="nav-time">20m</span>
+  </a>
+  <a class="nav-item" onclick="goTo(7)" data-idx="7">
+    <div class="nav-num">7</div>
+    <span>Resources & Q&A</span>
+    <span class="nav-time">10m</span>
+  </a>
+  <a class="nav-item" onclick="goTo(8)" data-idx="8">
+    <div class="nav-num">8</div>
+    <span>Electron + Angular</span>
+    <span class="nav-time">30m</span>
+  </a>
+
+  <div class="sidebar-footer">
+    Created by Pratpong Muaengwong (Mick)<br>
+    Banana Coding Internship Program<br>
+    Electron v33 · Angular · 2026
+  </div>
+</nav>
+
+<div id="main">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span>Electron Bootcamp</span>
+      <span class="sep">›</span>
+      <span id="topBarTitle">ภาพรวมและ Agenda</span>
+    </div>
+    <div class="top-bar-right">
+      <div class="timer-badge">
+        <div class="timer-dot"></div>
+        <span id="timerDisplay">00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-page active" id="page-0">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-badge"><i data-lucide="zap"></i> Intern Bootcamp · 2026</div>
+        <h1>Build Desktop Apps<br>with Electron</h1>
+        <p>เรียนรู้สร้าง cross-platform desktop app ด้วย JavaScript, HTML, CSS ใน 3 ชั่วโมง</p>
+        <div class="hero-stats">
+          <div class="stat-card"><div class="val">8</div><div class="lbl">Modules</div></div>
+          <div class="stat-card"><div class="val">3h</div><div class="lbl">Duration</div></div>
+          <div class="stat-card"><div class="val">Angular</div><div class="lbl">Demo Stack</div></div>
+          <div class="stat-card"><div class="val">JS</div><div class="lbl">Required</div></div>
+        </div>
+        <button class="start-btn" onclick="goTo(1)">เริ่มเรียน Module 1 →</button>
+      </div>
+      <div class="hero-right">
+        <div class="hero-code-window">
+          <div class="hero-code-bar">
+            <span class="wdot dot-r"></span>
+            <span class="wdot dot-y"></span>
+            <span class="wdot dot-g"></span>
+            <span class="hero-code-title">main.js</span>
+          </div>
+          <pre><code class="language-javascript">const { app, BrowserWindow } = require('electron')
+const path = require('node:path')
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 900,
+    height: 600,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+    },
+  })
+  win.loadFile('src/index.html')
+}
+
+app.whenReady().then(() =&gt; {
+  createWindow()
+  app.on('activate', () =&gt; {
+    if (BrowserWindow.getAllWindows().length === 0)
+      createWindow()
+  })
+})
+
+app.on('window-all-closed', () =&gt; {
+  if (process.platform !== 'darwin') app.quit()
+})</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="agenda-layout">
+      <div class="agenda-main">
+        <div class="section-divider">Workshop Agenda</div>
+        <div class="agenda-grid">
+          <span class="agenda-time">00:00</span>
+          <span class="agenda-title"><i data-lucide="map"></i> ภาพรวมและ Agenda (Module 0)</span>
+          <span class="agenda-dur">5m</span>
+
+          <span class="agenda-time">00:05</span>
+          <span class="agenda-title"><i data-lucide="zap"></i> Electron คืออะไร? (Module 1)</span>
+          <span class="agenda-dur">20m</span>
+
+          <span class="agenda-time">00:25</span>
+          <span class="agenda-title"><i data-lucide="layers"></i> Architecture: Main & Renderer (Module 2)</span>
+          <span class="agenda-dur">25m</span>
+
+          <span class="agenda-time">00:50</span>
+          <span class="agenda-title"><i data-lucide="rocket"></i> Setup & Hello World (Module 3)</span>
+          <span class="agenda-dur">25m</span>
+
+          <span class="agenda-time">01:15</span>
+          <span class="agenda-title"><i data-lucide="radio"></i> IPC Communication (Module 4)</span>
+          <span class="agenda-dur">25m</span>
+
+          <span class="agenda-time">01:40</span>
+          <span class="agenda-title"><i data-lucide="monitor"></i> Demo: Angular Note App (Module 5)</span>
+          <span class="agenda-dur">45m</span>
+
+          <span class="agenda-time">02:25</span>
+          <span class="agenda-title"><i data-lucide="package"></i> Packaging & Distribution (Module 6)</span>
+          <span class="agenda-dur">20m</span>
+
+          <span class="agenda-time">02:45</span>
+          <span class="agenda-title"><i data-lucide="book-open"></i> Resources & Q&A (Module 7)</span>
+          <span class="agenda-dur">10m</span>
+
+          <span class="agenda-time">02:55</span>
+          <span class="agenda-title"><i data-lucide="layers-3"></i> Electron + Angular (Module 8)</span>
+          <span class="agenda-dur">30m</span>
+        </div>
+      </div>
+      <div class="agenda-side">
+        <div class="agenda-side-card">
+          <h4><i data-lucide="package-check"></i> Prerequisites</h4>
+          <ul>
+            <li>Node.js 20+</li>
+            <li>npm หรือ yarn</li>
+            <li>VS Code (แนะนำ)</li>
+            <li>ความรู้พื้นฐาน JavaScript</li>
+            <li>รู้จัก Node.js เบื้องต้น</li>
+          </ul>
+          <div class="prereq-check">
+            <code>node -v</code>
+            <code>npm -v</code>
+          </div>
+        </div>
+        <div class="agenda-side-card" style="margin-top:16px">
+          <h4><i data-lucide="layers-3"></i> Tech Stack</h4>
+          <ul>
+            <li>Electron v33</li>
+            <li>Angular 19 (Signals)</li>
+            <li>electron-vite</li>
+            <li>electron-builder</li>
+            <li>TypeScript</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" disabled>← ก่อนหน้า</button>
+      <button class="nav-btn primary" onclick="goTo(1)">Module 1: Electron คืออะไร? →</button>
+    </div>
+  </div>
+
+  <div class="section-page" id="page-1">
+    <div class="section-header">
+      <div class="module-badge"><i data-lucide="zap"></i> Module 1</div>
+      <h2>Electron คืออะไร?</h2>
+      <p class="lead">ทำความรู้จัก Electron framework และเหตุผลว่าทำไมบริษัทใหญ่ๆ ถึงใช้มันสร้าง desktop app</p>
+      <div class="time-chip">⏱ 20 นาที</div>
+    </div>
+
+    <h3>นิยามสั้นๆ</h3>
+    <p>
+      <strong>Electron</strong> คือ open-source framework ที่พัฒนาโดย GitHub ช่วยให้เราสร้าง
+      <strong>cross-platform desktop application</strong> โดยใช้เทคโนโลยีเว็บ — HTML, CSS, JavaScript
+      ภายใต้ hood ประกอบด้วย 2 ส่วนหลัก:
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon"><i data-lucide="globe"></i></div>
+        <h4>Chromium</h4>
+        <p>Browser engine ที่ render UI ของเรา เหมือนกับที่ Chrome ใช้ ทำให้เขียน HTML/CSS ได้เหมือนทำเว็บปกติ</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="server"></i></div>
+        <h4>Node.js</h4>
+        <p>ให้สิทธิ์เข้าถึง filesystem, native OS API, networking และทุกอย่างที่ browser ทำไม่ได้</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="link-2"></i></div>
+        <h4>IPC Bridge</h4>
+        <p>ช่องทางสื่อสารระหว่าง Chromium และ Node.js ทำให้ 2 โลกนี้คุยกันได้อย่างปลอดภัย</p>
+      </div>
+    </div>
+
+    <h3>แอปดังๆ ที่ใช้ Electron</h3>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon"><i data-lucide="code-2"></i></div>
+        <h4>VS Code</h4>
+        <p>Code editor ที่เราใช้กันทุกวัน สร้างด้วย Electron โดย Microsoft</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="message-circle"></i></div>
+        <h4>Slack</h4>
+        <p>Messaging app ของบริษัทหลายแห่ง ใช้ Electron บน desktop</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="music"></i></div>
+        <h4>Spotify</h4>
+        <p>Desktop client ของ Spotify สร้างด้วย Electron เช่นกัน</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="layout"></i></div>
+        <h4>Figma</h4>
+        <p>Design tool ยอดนิยม ใช้ Electron สำหรับ desktop app</p>
+      </div>
+    </div>
+
+    <h3>ข้อดีและข้อเสีย</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ข้อดี</th><th>ข้อเสีย</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cross-platform (Win/Mac/Linux) ด้วย codebase เดียว</td><td>ขนาด app ใหญ่ (~100MB+)</td></tr>
+          <tr><td>ใช้ skill เว็บที่มีอยู่แล้วได้เลย</td><td>RAM usage สูงกว่า native app</td></tr>
+          <tr><td>npm ecosystem ทั้งหมดใช้ได้</td><td>CPU usage อาจสูงถ้าไม่ optimize</td></tr>
+          <tr><td>Community ใหญ่มาก</td><td>Startup time ช้ากว่า native</td></tr>
+          <tr><td>Auto-update ง่าย</td><td>ไม่เหมาะกับ game หรือ graphics-heavy app</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-icon"><i data-lucide="info"></i></div>
+      <div>
+        <strong>เมื่อไหร่ควรใช้ Electron?</strong> เหมาะสุดเมื่อ: ต้องการ cross-platform อย่างรวดเร็ว,
+        ทีมมี JS/web skill แต่ไม่มี native developer, ต้องการ deploy บ่อยโดยไม่ต้องผ่าน App Store
+      </div>
+    </div>
+
+    <div class="quiz-box">
+      <h4><i data-lucide="flask-conical"></i> Quick Check</h4>
+      <p style="font-size:14px; margin-bottom:12px; color: var(--text-secondary)">Electron ใช้อะไรเป็น rendering engine?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkQuiz(this, false)"><span class="quiz-opt-letter">A</span> WebKit (Safari)</div>
+        <div class="quiz-option" onclick="checkQuiz(this, true)"><span class="quiz-opt-letter">B</span> Chromium</div>
+        <div class="quiz-option" onclick="checkQuiz(this, false)"><span class="quiz-opt-letter">C</span> Gecko (Firefox)</div>
+        <div class="quiz-option" onclick="checkQuiz(this, false)"><span class="quiz-opt-letter">D</span> Trident (IE)</div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goTo(0)">← ภาพรวม</button>
+      <button class="nav-btn primary" onclick="goTo(2)">Module 2: Architecture →</button>
+    </div>
+  </div>
+
+  <div class="section-page" id="page-2">
+    <div class="section-header">
+      <div class="module-badge"><i data-lucide="layers"></i> Module 2</div>
+      <h2>Architecture: Main & Renderer</h2>
+      <p class="lead">หัวใจของ Electron คือการแยก process 2 ชนิด ที่มีหน้าที่แตกต่างกันและสื่อสารผ่าน IPC</p>
+      <div class="time-chip">⏱ 25 นาที</div>
+    </div>
+
+    <div class="arch-diagram">
+      <div style="text-align:center; margin-bottom:24px; font-size:13px; color:var(--text-muted)">Electron Architecture Overview</div>
+      <div class="arch-row">
+        <div class="arch-box os">
+          <div class="arch-title" style="color:var(--success)">Operating System</div>
+          <div class="arch-sub">Windows / macOS / Linux</div>
+          <span class="arch-tag" style="background:rgba(63,185,80,0.15); color:var(--success)">Native APIs</span>
+        </div>
+      </div>
+      <div class="arch-row" style="margin-top:16px">
+        <div class="arch-arrow">↑ ↓</div>
+      </div>
+      <div class="arch-row">
+        <div class="arch-box main-process">
+          <div class="arch-title" style="color:var(--accent-blue)">Main Process</div>
+          <div class="arch-sub">Node.js Runtime</div>
+          <span class="arch-tag" style="background:rgba(88,166,255,0.15); color:var(--accent-blue)">main.js</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; align-items:center">
+          <div class="ipc-bridge">IPC Main</div>
+          <div style="font-size:12px; color:var(--text-muted)">↔</div>
+          <div class="ipc-bridge">IPC Renderer</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px">
+          <div class="arch-box renderer">
+            <div class="arch-title" style="color:var(--accent-purple)">Renderer Process</div>
+            <div class="arch-sub">Chromium + limited Node</div>
+            <span class="arch-tag" style="background:rgba(188,140,255,0.15); color:var(--accent-purple)">renderer.js</span>
+          </div>
+          <div class="arch-box preload">
+            <div class="arch-title" style="color:var(--accent-orange)">Preload Script</div>
+            <div class="arch-sub">contextBridge + ipcRenderer</div>
+            <span class="arch-tag" style="background:rgba(255,166,87,0.15); color:var(--accent-orange)">preload.js</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Main Process</h3>
+    <p>
+      เป็น entry point ของแอป — รันด้วย <strong>Node.js</strong> เต็มรูปแบบ
+      สามารถเข้าถึงทุกอย่างได้: filesystem, network, native OS API, database
+    </p>
+    <p>หน้าที่หลัก:</p>
+    <ul>
+      <li>สร้างและจัดการ <code>BrowserWindow</code> (หน้าต่างแอป)</li>
+      <li>จัดการ app lifecycle (<code>app.on('ready')</code>, <code>app.quit()</code>)</li>
+      <li>เข้าถึง filesystem, database, native menu</li>
+      <li>รับ-ส่ง message ผ่าน <code>ipcMain</code></li>
+    </ul>
+
+    <h3>Renderer Process</h3>
+    <p>
+      แต่ละ <code>BrowserWindow</code> มี Renderer Process ของตัวเอง — รันด้วย <strong>Chromium</strong>
+      คิดว่ามันเป็น "browser tab" ที่แสดง HTML/CSS ของเรา
+    </p>
+    <p>หน้าที่หลัก:</p>
+    <ul>
+      <li>Render UI (HTML, CSS, JS framework ใดก็ได้)</li>
+      <li>จัดการ user interaction</li>
+      <li>ส่ง request ไป Main Process ผ่าน IPC เมื่อต้องการ native feature</li>
+    </ul>
+
+    <div class="callout warning">
+      <div class="callout-icon"><i data-lucide="triangle-alert"></i></div>
+      <div>
+        <strong>Security Note:</strong> ใน Electron เวอร์ชันใหม่ <code>nodeIntegration</code> ถูก disable ใน Renderer โดย default
+        เพื่อป้องกัน XSS attack เราต้องใช้ <strong>Preload Script + contextBridge</strong> แทน
+      </div>
+    </div>
+
+    <h3>Preload Script</h3>
+    <p>
+      ไฟล์พิเศษที่รันก่อน Renderer จะโหลด มีสิทธิ์เข้าถึง Node.js API บางส่วน
+      และใช้ <code>contextBridge.exposeInMainWorld()</code> เพื่อส่ง API ที่ปลอดภัยให้ Renderer ใช้
+    </p>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-preload"></div>preload.js</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-javascript">const { contextBridge, ipcRenderer } = require('electron')
+
+// เปิดเผย API ให้ Renderer ใช้ได้อย่างปลอดภัย
+contextBridge.exposeInMainWorld('electronAPI', {
+  // ส่งข้อมูลไป Main Process
+  saveFile: (content) => ipcRenderer.invoke('save-file', content),
+  readFile: ()        => ipcRenderer.invoke('read-file'),
+
+  // รับ event จาก Main Process
+  onUpdate: (callback) => ipcRenderer.on('update', callback),
+})
+// renderer.js จะเข้าถึงได้ผ่าน window.electronAPI.saveFile(...)</code></pre>
+    </div>
+
+    <h3>IPC Communication Flow</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Pattern</th><th>Renderer → Main</th><th>Main → Renderer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>invoke/handle</td><td><code>ipcRenderer.invoke('channel', data)</code></td><td><code>ipcMain.handle('channel', handler)</code></td></tr>
+          <tr><td>send/on</td><td><code>ipcRenderer.send('channel', data)</code></td><td><code>ipcMain.on('channel', handler)</code></td></tr>
+          <tr><td>Main → Renderer</td><td>—</td><td><code>win.webContents.send('channel', data)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="checkpoint">
+      <div class="checkpoint-icon"><i data-lucide="target"></i></div>
+      <div>
+        <h4>Checkpoint: ก่อนไป Module 3</h4>
+        <ul>
+          <li>เข้าใจความแตกต่างระหว่าง Main และ Renderer Process</li>
+          <li>รู้ว่า Preload Script คืออะไรและทำไมต้องใช้</li>
+          <li>เข้าใจ IPC เป็นสะพานเชื่อม 2 process</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goTo(1)">← Module 1</button>
+      <button class="nav-btn primary" onclick="goTo(3)">Module 3: Setup →</button>
+    </div>
+  </div>
+
+  <div class="section-page" id="page-3">
+    <div class="section-header">
+      <div class="module-badge"><i data-lucide="rocket"></i> Module 3</div>
+      <h2>Setup & Hello World</h2>
+      <p class="lead">ตั้งค่า project และสร้าง Electron app แรกของคุณ — จาก 0 ถึงเห็นหน้าต่างแอปใน 10 นาที</p>
+      <div class="time-chip">⏱ 25 นาที</div>
+    </div>
+
+    <h3>โครงสร้าง Project</h3>
+    <div class="demo-file-tree">
+      <span class="tree-folder">my-electron-app/</span><br>
+      &nbsp;&nbsp;├── <span class="tree-file">package.json</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment">← config & scripts</span><br>
+      &nbsp;&nbsp;├── <span class="tree-file">main.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment">← Main Process entry</span><br>
+      &nbsp;&nbsp;├── <span class="tree-file">preload.js</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment">← Preload Script</span><br>
+      &nbsp;&nbsp;├── <span class="tree-folder">src/</span><br>
+      &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="tree-file">index.html</span>&nbsp;&nbsp;&nbsp;<span class="tree-comment">← UI หลัก</span><br>
+      &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="tree-file">style.css</span><br>
+      &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── <span class="tree-file">renderer.js</span>&nbsp;&nbsp;<span class="tree-comment">← Renderer Process</span><br>
+      &nbsp;&nbsp;└── <span class="tree-folder">node_modules/</span>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>สร้าง project และติดตั้ง Electron</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-bash"></div>Terminal</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-bash">mkdir my-electron-app && cd my-electron-app
+npm init -y
+npm install --save-dev electron@latest</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>แก้ไข package.json</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-json"></div>package.json</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "name": "my-electron-app",
+  "version": "1.0.0",
+  "description": "My first Electron app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>สร้าง main.js (Main Process)</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-main"></div>main.js</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-javascript">const { app, BrowserWindow } = require('electron')
+const path = require('node:path')
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 900,
+    height: 600,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      // nodeIntegration: false  ← default, ปลอดภัย
+      // contextIsolation: true  ← default, ปลอดภัย
+    },
+  })
+
+  win.loadFile('src/index.html')
+
+  // เปิด DevTools ตอน development
+  // win.webContents.openDevTools()
+}
+
+// รอให้ app พร้อมก่อนสร้าง window
+app.whenReady().then(() => {
+  createWindow()
+
+  // สำหรับ macOS: เปิด window ใหม่เมื่อ click dock icon
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow()
+  })
+})
+
+// ปิด app เมื่อปิดทุก window (ยกเว้น macOS)
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit()
+})</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>สร้าง preload.js</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-preload"></div>preload.js</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-javascript">const { contextBridge } = require('electron')
+
+// ตอนนี้ expose แค่ version ก่อน
+contextBridge.exposeInMainWorld('electronAPI', {
+  platform: process.platform,
+  version: process.versions.electron,
+})</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>สร้าง src/index.html (Renderer)</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-html"></div>src/index.html</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="th"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'"&gt;
+  &lt;title&gt;Hello Electron&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;⚡ Hello, Electron!&lt;/h1&gt;
+  &lt;p id="info"&gt;Loading...&lt;/p&gt;
+  &lt;script src="renderer.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+          <div class="callout info" style="margin-top:12px">
+            <div class="callout-icon"><i data-lucide="shield"></i></div>
+            <div>Content-Security-Policy ช่วยป้องกัน XSS — ควรใส่ทุกครั้ง!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h4>สร้าง src/renderer.js</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-render"></div>src/renderer.js</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-javascript">// window.electronAPI มาจาก preload.js
+const info = document.getElementById('info')
+info.textContent = `Platform: ${window.electronAPI.platform} | Electron: v${window.electronAPI.version}`</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-content">
+          <h4>รันแอป!</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-bash"></div>Terminal</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-bash">npm start</code></pre>
+          </div>
+          <p style="margin-top:10px; font-size:14px; color:var(--success)"><i data-lucide="check-circle"></i> หน้าต่างแอปแรกของคุณจะปรากฏขึ้นมา!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goTo(2)">← Module 2</button>
+      <button class="nav-btn primary" onclick="goTo(4)">Module 4: IPC →</button>
+    </div>
+  </div>
+
+  <div class="section-page" id="page-4">
+    <div class="section-header">
+      <div class="module-badge"><i data-lucide="radio"></i> Module 4</div>
+      <h2>IPC Communication</h2>
+      <p class="lead">เรียนรู้วิธีให้ Renderer คุยกับ Main Process เพื่อเข้าถึง native capabilities</p>
+      <div class="time-chip">⏱ 25 นาที</div>
+    </div>
+
+    <h3>Pattern ที่ 1: invoke/handle (แนะนำ)</h3>
+    <p>เหมาะสำหรับ request-response — Renderer ส่ง request แล้วรอ result กลับมา (async/await)</p>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-main"></div>main.js — ฝั่ง Main Process</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-javascript">const { ipcMain, dialog } = require('electron')
+const fs = require('node:fs/promises')
+
+// Handle: รับ invoke จาก Renderer
+ipcMain.handle('dialog:open', async () => {
+  const result = await dialog.showOpenDialog({
+    properties: ['openFile'],
+    filters: [{ name: 'Text', extensions: ['txt', 'md'] }],
+  })
+  if (result.canceled) return null
+  const content = await fs.readFile(result.filePaths[0], 'utf-8')
+  return content
+})
+
+ipcMain.handle('fs:save', async (event, { filePath, content }) => {
+  await fs.writeFile(filePath, content, 'utf-8')
+  return { success: true }
+})</code></pre>
+    </div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-preload"></div>preload.js — Bridge</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-javascript">const { contextBridge, ipcRenderer } = require('electron')
+
+contextBridge.exposeInMainWorld('electronAPI', {
+  // Renderer เรียก → Main Process ทำงาน → ส่ง result กลับ
+  openFile: () => ipcRenderer.invoke('dialog:open'),
+  saveFile: (filePath, content) => ipcRenderer.invoke('fs:save', { filePath, content }),
+})</code></pre>
+    </div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-render"></div>renderer.js — ฝั่ง Renderer</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-javascript">document.getElementById('open-btn').addEventListener('click', async () => {
+  const content = await window.electronAPI.openFile()
+  if (content) {
+    document.getElementById('editor').value = content
+  }
+})</code></pre>
+    </div>
+
+    <h3>Pattern ที่ 2: Main → Renderer Push</h3>
+    <p>Main Process ส่ง event ไปหา Renderer เช่น progress update, notification</p>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-main"></div>main.js</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-javascript">// ส่ง event จาก Main ไป Renderer
+function sendProgress(win, percent) {
+  win.webContents.send('download:progress', { percent })
+}
+
+// ตัวอย่าง: simulate download
+ipcMain.handle('download:start', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender)
+  for (let i = 0; i <= 100; i += 10) {
+    await new Promise(r => setTimeout(r, 200))
+    sendProgress(win, i)
+  }
+  return 'done'
+})</code></pre>
+    </div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-preload"></div>preload.js</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-javascript">contextBridge.exposeInMainWorld('electronAPI', {
+  startDownload: () => ipcRenderer.invoke('download:start'),
+
+  // ลงทะเบียน listener สำหรับรับ event จาก Main
+  onProgress: (callback) => {
+    ipcRenderer.on('download:progress', (_event, data) => callback(data))
+  },
+
+  // อย่าลืม cleanup เมื่อ component unmount
+  removeProgressListener: () => {
+    ipcRenderer.removeAllListeners('download:progress')
+  },
+})</code></pre>
+    </div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-render"></div>renderer.js</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-javascript">window.electronAPI.onProgress(({ percent }) => {
+  document.getElementById('progress').style.width = percent + '%'
+  document.getElementById('pct').textContent = percent + '%'
+})
+
+document.getElementById('dl-btn').addEventListener('click', async () => {
+  const result = await window.electronAPI.startDownload()
+  console.log('Download result:', result)
+})</code></pre>
+    </div>
+
+    <h3>IPC Best Practices</h3>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon"><i data-lucide="shield"></i></div>
+        <h4>Validate ใน Main</h4>
+        <p>อย่า trust data จาก Renderer — validate ทุก input ก่อน process ใน Main Process</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="ban"></i></div>
+        <h4>ห้าม nodeIntegration</h4>
+        <p>ไม่เปิด nodeIntegration ใน Renderer เด็ดขาด ใช้ contextBridge แทนเสมอ</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="trash-2"></i></div>
+        <h4>Cleanup Listeners</h4>
+        <p>removeAllListeners เมื่อไม่ใช้แล้ว ป้องกัน memory leak โดยเฉพาะใน SPA</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="zap"></i></div>
+        <h4>invoke vs send</h4>
+        <p>ใช้ invoke/handle เป็นหลัก (async/await) ใช้ send/on เฉพาะเมื่อไม่ต้องการ response</p>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goTo(3)">← Module 3</button>
+      <button class="nav-btn primary" onclick="goTo(5)">Module 5: Demo App →</button>
+    </div>
+  </div>
+
+  <div class="section-page" id="page-5">
+    <div class="section-header">
+      <div class="module-badge"><i data-lucide="monitor"></i> Module 5</div>
+      <h2>Demo: Note App ด้วย Angular</h2>
+      <p class="lead">สร้าง desktop note-taking app แบบ Angular + Electron ทีละขั้นตอน ครอบคลุม type-safe IPC service, signals, และ ChangeDetection</p>
+      <div class="time-chip">⏱ 45 นาที</div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon"><i data-lucide="target"></i></div>
+      <div>
+        <strong>เป้าหมาย:</strong> Angular service คุยกับ Electron IPC, ใช้ Signals + ChangeDetectionStrategy.OnPush, มี auto-save และ word count แบบ reactive
+      </div>
+    </div>
+
+    <h3>โครงสร้าง Project</h3>
+    <div class="demo-file-tree">
+      <span class="tree-folder">electron-notes-ng/</span><br>
+      &nbsp;&nbsp;├── <span class="tree-file">package.json</span><br>
+      &nbsp;&nbsp;├── <span class="tree-folder">electron/</span><br>
+      &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="tree-file">main.ts</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment">← Main Process (Node.js)</span><br>
+      &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── <span class="tree-file">preload.ts</span>&nbsp;&nbsp;&nbsp;<span class="tree-comment">← contextBridge + types</span><br>
+      &nbsp;&nbsp;└── <span class="tree-folder">src/</span><span class="tree-comment"> ← Angular app</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="tree-file">electron-env.d.ts</span>&nbsp;<span class="tree-comment">← IPC type declarations</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="tree-folder">app/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="tree-file">app.component.ts</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="tree-file">app.component.html</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="tree-folder">services/</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="tree-file">notes.service.ts</span>
+    </div>
+
+    <div class="section-divider">Step 1 — Quick Setup</div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-bash"></div>Terminal</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-bash">npm create @quick-start/electron electron-notes-ng -- --template=angular-ts
+cd electron-notes-ng
+npm install
+npm run dev</code></pre>
+    </div>
+
+    <div class="section-divider">Step 2 — Type Declarations</div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-html"></div>src/electron-env.d.ts</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-typescript">interface ElectronAPI {
+  openFile(): Promise&lt;{ content: string; filePath: string } | null&gt;
+  saveFile(content: string, filePath?: string): Promise&lt;string | null&gt;
+  onMenuNew(callback: () =&gt; void): void
+  onMenuSave(callback: () =&gt; void): void
+}
+
+declare global {
+  interface Window { electronAPI: ElectronAPI }
+}
+
+export {}</code></pre>
+    </div>
+
+    <div class="section-divider">Step 3 — preload.ts</div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-preload"></div>electron/preload.ts</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-typescript">import { contextBridge, ipcRenderer } from 'electron'
+
+contextBridge.exposeInMainWorld('electronAPI', {
+  openFile: () =&gt;
+    ipcRenderer.invoke('dialog:open'),
+
+  saveFile: (content: string, filePath?: string) =&gt;
+    ipcRenderer.invoke('dialog:save', { content, filePath }),
+
+  onMenuNew:  (cb: () =&gt; void) =&gt; ipcRenderer.on('menu:new', cb),
+  onMenuSave: (cb: () =&gt; void) =&gt; ipcRenderer.on('menu:save', cb),
+})</code></pre>
+    </div>
+
+    <div class="section-divider">Step 4 — Notes Service</div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-main"></div>src/app/services/notes.service.ts</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-typescript">import { Injectable } from '@angular/core'
+
+@Injectable({ providedIn: 'root' })
+export class NotesService {
+  openFile() {
+    return window.electronAPI.openFile()
+  }
+
+  saveFile(content: string, filePath?: string) {
+    return window.electronAPI.saveFile(content, filePath)
+  }
+
+  onMenuNew(callback: () =&gt; void)  { window.electronAPI.onMenuNew(callback) }
+  onMenuSave(callback: () =&gt; void) { window.electronAPI.onMenuSave(callback) }
+}</code></pre>
+    </div>
+
+    <div class="section-divider">Step 5 — Component (TypeScript)</div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-render"></div>src/app/app.component.ts</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-typescript">import {
+  Component, OnInit, signal, computed, ChangeDetectionStrategy,
+} from '@angular/core'
+import { FormsModule } from '@angular/forms'
+import { NotesService } from './services/notes.service'
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AppComponent implements OnInit {
+  content  = signal('')
+  filePath = signal&lt;string | null&gt;(null)
+  isDirty  = signal(false)
+
+  wordCount = computed(() =&gt;
+    this.content().trim().split(/\s+/).filter(Boolean).length
+  )
+
+  private autoSaveTimer: ReturnType&lt;typeof setTimeout&gt; | null = null
+
+  constructor(private notes: NotesService) {}
+
+  ngOnInit() {
+    this.notes.onMenuNew(() =&gt;  this.newNote())
+    this.notes.onMenuSave(() =&gt; this.save())
+  }
+
+  onInput(value: string) {
+    this.content.set(value)
+    this.isDirty.set(true)
+    if (this.autoSaveTimer) clearTimeout(this.autoSaveTimer)
+    if (this.filePath()) {
+      this.autoSaveTimer = setTimeout(() =&gt; this.save(), 2000)
+    }
+  }
+
+  async open() {
+    const result = await this.notes.openFile()
+    if (!result) return
+    this.content.set(result.content)
+    this.filePath.set(result.filePath)
+    this.isDirty.set(false)
+  }
+
+  async save() {
+    const path = await this.notes.saveFile(
+      this.content(),
+      this.filePath() ?? undefined,
+    )
+    if (path) { this.filePath.set(path); this.isDirty.set(false) }
+  }
+
+  newNote() {
+    this.content.set('')
+    this.filePath.set(null)
+    this.isDirty.set(false)
+  }
+
+  get title(): string {
+    const name = this.filePath()?.split('/').pop() ?? 'Notes'
+    return this.isDirty() ? `● ${name}` : name
+  }
+}</code></pre>
+    </div>
+
+    <div class="section-divider">Step 6 — Template</div>
+
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-html"></div>src/app/app.component.html</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-html">&lt;div class="toolbar"&gt;
+  &lt;span class="app-title"&gt;{{ title }}&lt;/span&gt;
+  &lt;div class="toolbar-actions"&gt;
+    &lt;button (click)="newNote()"&gt;New&lt;/button&gt;
+    &lt;button (click)="open()"&gt;Open&lt;/button&gt;
+    &lt;button (click)="save()"&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="editor-wrap"&gt;
+  &lt;textarea
+    [value]="content()"
+    (input)="onInput($any($event.target).value)"
+    placeholder="เริ่มเขียน note..."
+  &gt;&lt;/textarea&gt;
+&lt;/div&gt;
+
+&lt;div class="status-bar"&gt;
+  &lt;span&gt;{{ filePath() ?? 'Unsaved' }}&lt;/span&gt;
+  &lt;span&gt;{{ wordCount() }} words&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="checkpoint">
+      <div class="checkpoint-icon"><i data-lucide="sparkles"></i></div>
+      <div>
+        <h4>Angular Note App เสร็จแล้ว! ทดสอบ:</h4>
+        <ul>
+          <li>Cmd+S — Angular service เรียก IPC ให้ผ่าน <code>notesService.saveFile()</code></li>
+          <li>แก้แล้วรอ 2 วินาที — auto-save ด้วย <code>setTimeout</code> ใน component</li>
+          <li><code>wordCount</code> computed signal อัปเดตอัตโนมัติเมื่อ <code>content</code> เปลี่ยน</li>
+          <li><code>OnPush</code> ทำให้ Angular re-render เฉพาะเมื่อ signal เปลี่ยนจริงๆ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goTo(4)">← Module 4</button>
+      <button class="nav-btn primary" onclick="goTo(6)">Module 6: Packaging →</button>
+    </div>
+  </div>
+
+  <div class="section-page" id="page-6">
+    <div class="section-header">
+      <div class="module-badge"><i data-lucide="package"></i> Module 6</div>
+      <h2>Packaging & Distribution</h2>
+      <p class="lead">แปลง Electron app ของเราให้กลายเป็น installer ที่ผู้ใช้ทั่วไป download และติดตั้งได้</p>
+      <div class="time-chip">⏱ 20 นาที</div>
+    </div>
+
+    <h3>Tool ที่ใช้: electron-builder</h3>
+    <p>
+      <strong>electron-builder</strong> เป็น tool มาตรฐานสำหรับ package Electron app
+      รองรับ Windows (.exe, .msi), macOS (.dmg, .pkg), Linux (.AppImage, .deb)
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>ติดตั้ง electron-builder</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-bash"></div>Terminal</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-bash">npm install --save-dev electron-builder</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>เพิ่ม build config ใน package.json</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-json"></div>package.json</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "name": "electron-notes",
+  "version": "1.0.0",
+  "description": "A simple note-taking app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac":   "electron-builder --mac",
+    "build:win":   "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:all":   "electron-builder -mwl"
+  },
+  "build": {
+    "appId": "com.yourcompany.notes",
+    "productName": "Electron Notes",
+    "copyright": "Copyright © 2026 Your Name",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "!node_modules"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] }
+      ]
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Office"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Build สำหรับ platform ปัจจุบัน</h4>
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <div class="code-file-name"><div class="file-dot dot-bash"></div>Terminal</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code class="language-bash"># Build สำหรับ macOS
+npm run build:mac
+
+# ไฟล์จะอยู่ใน dist/
+ls dist/
+# Electron Notes-1.0.0.dmg
+# Electron Notes-1.0.0-arm64.dmg</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Auto Update ด้วย electron-updater</h3>
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-bash"></div>ติดตั้ง</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-bash">npm install electron-updater</code></pre>
+    </div>
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-main"></div>main.js — Auto Update</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-javascript">const { autoUpdater } = require('electron-updater')
+
+app.whenReady().then(() => {
+  createWindow()
+
+  // ตรวจสอบ update หลังจาก app เปิด 3 วินาที
+  setTimeout(() => autoUpdater.checkForUpdatesAndNotify(), 3000)
+})
+
+autoUpdater.on('update-available', () => {
+  mainWindow.webContents.send('update:available')
+})
+
+autoUpdater.on('update-downloaded', () => {
+  mainWindow.webContents.send('update:ready')
+  // autoUpdater.quitAndInstall() ← install ทันที
+})</code></pre>
+    </div>
+
+    <h3>สรุป Build Output</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Platform</th><th>Format</th><th>ใช้เมื่อ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>macOS</td><td>.dmg</td><td>แจกให้ผู้ใช้ drag to /Applications</td></tr>
+          <tr><td>macOS</td><td>.pkg</td><td>ต้องการ installer แบบ enterprise</td></tr>
+          <tr><td>Windows</td><td>.exe (NSIS)</td><td>installer ทั่วไป</td></tr>
+          <tr><td>Windows</td><td>.msi</td><td>corporate deployment</td></tr>
+          <tr><td>Linux</td><td>.AppImage</td><td>universal, ไม่ต้อง install</td></tr>
+          <tr><td>Linux</td><td>.deb</td><td>Ubuntu/Debian</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-icon"><i data-lucide="triangle-alert"></i></div>
+      <div>
+        <strong>Code Signing:</strong> สำหรับ production ต้อง sign แอปด้วย certificate ไม่งั้นผู้ใช้จะเห็น security warning
+        macOS ต้องการ Apple Developer certificate ($99/ปี), Windows ต้องการ Code Signing certificate
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goTo(5)">← Module 5</button>
+      <button class="nav-btn primary" onclick="goTo(7)">Module 7: Resources →</button>
+    </div>
+  </div>
+
+  <div class="section-page" id="page-7">
+    <div class="section-header">
+      <div class="module-badge"><i data-lucide="book-open"></i> Module 7</div>
+      <h2>Resources & Next Steps</h2>
+      <p class="lead">แหล่งเรียนรู้ต่อ และสิ่งที่ควรสำรวจหลังจาก workshop นี้</p>
+      <div class="time-chip">⏱ 10 นาที</div>
+    </div>
+
+    <div class="checkpoint" style="background: linear-gradient(135deg, rgba(71,132,143,0.12), rgba(159,234,249,0.08)); border-color: rgba(159,234,249,0.3);">
+      <div class="checkpoint-icon"><i data-lucide="graduation-cap"></i></div>
+      <div>
+        <h4 style="color: var(--electron-cyan)">สิ่งที่เรียนรู้วันนี้</h4>
+        <ul>
+          <li>Electron Architecture: Main Process, Renderer Process, Preload</li>
+          <li>IPC Communication ด้วย invoke/handle และ send/on</li>
+          <li>สร้าง BrowserWindow และจัดการ app lifecycle</li>
+          <li>เชื่อมต่อ Native API (filesystem, dialog) อย่างปลอดภัย</li>
+          <li>Build และ Package สำหรับ cross-platform distribution</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Official Documentation</h3>
+    <div class="resource-list">
+      <a class="resource-item" href="#" onclick="return false">
+        <span class="resource-type type-docs">DOCS</span>
+        <span>electronjs.org — Official Electron Documentation</span>
+      </a>
+      <a class="resource-item" href="#" onclick="return false">
+        <span class="resource-type type-docs">DOCS</span>
+        <span>electron-builder.io — Packaging & Distribution Guide</span>
+      </a>
+      <a class="resource-item" href="#" onclick="return false">
+        <span class="resource-type type-docs">DOCS</span>
+        <span>Electron Security Checklist — Best Practices</span>
+      </a>
+    </div>
+
+    <h3>Starter Templates & Boilerplates</h3>
+    <div class="resource-list">
+      <a class="resource-item" href="#" onclick="return false">
+        <span class="resource-type type-repo">REPO</span>
+        <span>electron-vite — Vite + Electron boilerplate (แนะนำ)</span>
+      </a>
+      <a class="resource-item" href="#" onclick="return false">
+        <span class="resource-type type-repo">REPO</span>
+        <span>electron-react-boilerplate — React + Electron</span>
+      </a>
+      <a class="resource-item" href="#" onclick="return false">
+        <span class="resource-type type-repo">REPO</span>
+        <span>electron-forge — All-in-one CLI tool</span>
+      </a>
+    </div>
+
+    <h3>Next Steps ที่แนะนำ</h3>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon"><i data-lucide="zap"></i></div>
+        <h4>ลอง electron-vite</h4>
+        <p>ใช้ Vite เป็น bundler ทำให้ HMR เร็วมาก เหมาะสำหรับ React/Vue/Svelte</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="database"></i></div>
+        <h4>SQLite + better-sqlite3</h4>
+        <p>เพิ่ม local database ให้แอป ใช้ใน Main Process ได้เลย</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="bell"></i></div>
+        <h4>Native Notifications</h4>
+        <p>ใช้ <code>Notification</code> API สำหรับ system notification</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="monitor"></i></div>
+        <h4>System Tray</h4>
+        <p>เพิ่ม Tray icon ให้แอปทำงานใน background ได้</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="shield"></i></div>
+        <h4>electron-store</h4>
+        <p>จัดเก็บ user preferences และ settings อย่างปลอดภัย</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="package"></i></div>
+        <h4>CI/CD Pipeline</h4>
+        <p>ตั้ง GitHub Actions build และ sign อัตโนมัติทุก release</p>
+      </div>
+    </div>
+
+    <div class="section-divider">Q&A</div>
+
+    <div class="quiz-box">
+      <h4><i data-lucide="flask-conical"></i> Final Quiz — IPC</h4>
+      <p style="font-size:14px; margin-bottom:12px; color: var(--text-secondary)">วิธีที่ <strong>ปลอดภัย</strong> ที่สุดในการให้ Renderer เข้าถึง Node.js API คืออะไร?</p>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkQuiz(this, false)"><span class="quiz-opt-letter">A</span> เปิด nodeIntegration: true ใน BrowserWindow</div>
+        <div class="quiz-option" onclick="checkQuiz(this, true)"><span class="quiz-opt-letter">B</span> ใช้ contextBridge.exposeInMainWorld() ใน Preload Script</div>
+        <div class="quiz-option" onclick="checkQuiz(this, false)"><span class="quiz-opt-letter">C</span> import Node modules โดยตรงใน renderer.js</div>
+        <div class="quiz-option" onclick="checkQuiz(this, false)"><span class="quiz-opt-letter">D</span> ใช้ remote module</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px; padding:32px; background: var(--bg-card); border: 1px solid var(--border); border-radius:16px;">
+      <div class="completion-icon"><i data-lucide="sparkles"></i></div>
+      <h3 style="font-size:22px; margin:0 0 8px">Workshop เสร็จสิ้น!</h3>
+      <p style="max-width:400px; margin:0 auto 20px; font-size:15px; color:var(--text-secondary)">
+        เรียนรู้ Electron พื้นฐานครบแล้ว!
+        ไปต่อ Module 8 เพื่อใช้ Angular กับ Electron กัน
+      </p>
+      <button class="start-btn" onclick="goTo(0)" style="margin:0">
+        ← กลับหน้าแรก
+      </button>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goTo(6)">← Module 6</button>
+      <button class="nav-btn primary" onclick="goTo(8)">Module 8: Angular →</button>
+    </div>
+  </div>
+
+  <div class="section-page" id="page-8">
+    <div class="section-header">
+      <div class="module-badge"><i data-lucide="layers-3"></i> Module 8</div>
+      <h2>Electron + Angular</h2>
+      <p class="lead">ตั้งค่า Angular project สำหรับ Electron อย่างถูกวิธี — type safety, service pattern, zone.js, และ production build</p>
+      <div class="time-chip">⏱ 30 นาที</div>
+    </div>
+
+    <h3>ทำไมต้อง electron-vite?</h3>
+    <p>
+      <strong>electron-vite</strong> คือ build tool มาตรฐานสำหรับ Electron ปัจจุบัน รองรับ Angular template โดยตรง
+      ให้ HMR (Hot Module Replacement) สำหรับทั้ง Main และ Renderer process
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon"><i data-lucide="zap"></i></div>
+        <h4>HMR ทั้ง 2 process</h4>
+        <p>แก้ main.ts หรือ Angular component แล้วเห็นผลทันทีโดยไม่ต้อง restart</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="shield"></i></div>
+        <h4>TypeScript ตั้งแต่ต้น</h4>
+        <p>Main, Preload, และ Angular ใช้ TypeScript ร่วมกัน share types ได้ง่าย</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="package"></i></div>
+        <h4>electron-builder built-in</h4>
+        <p>config สำหรับ package และ distribute มาพร้อมในทุก template</p>
+      </div>
+    </div>
+
+    <h3>Quick Start</h3>
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-bash"></div>Terminal</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-bash">npm create @quick-start/electron my-app -- --template=angular-ts
+cd my-app && npm install
+npm run dev      # dev mode + HMR
+npm run build    # production build
+npm run preview  # preview packaged app</code></pre>
+    </div>
+
+    <h3>Zone.js กับ Electron IPC</h3>
+    <div class="callout warning">
+      <div class="callout-icon"><i data-lucide="triangle-alert"></i></div>
+      <div>
+        <strong>IPC callbacks อยู่นอก Angular zone!</strong> ถ้าใช้ <code>ipcRenderer.on()</code> โดยตรง
+        Angular จะไม่รู้ว่า state เปลี่ยน ต้องใช้ <code>NgZone.run()</code> หรือเปลี่ยนไปใช้ Signals + OnPush
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon"><i data-lucide="x-circle"></i></div>
+        <h4>ไม่ควรทำ</h4>
+        <p>เรียก IPC callback ตรงๆ แล้ว <code>this.data = result</code> — Angular ไม่ re-render</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="check-circle"></i></div>
+        <h4>วิธีที่ 1: NgZone</h4>
+        <p>Wrap callback ด้วย <code>this.zone.run(() => ...)</code> เพื่อบอก Angular ว่า state เปลี่ยน</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i data-lucide="sparkles"></i></div>
+        <h4>วิธีที่ 2: Signals (แนะนำ)</h4>
+        <p>ใช้ <code>signal()</code> + <code>OnPush</code> — ไม่ต้องง้อ zone เลย</p>
+      </div>
+    </div>
+
+    <h3>NgZone Pattern (Default ChangeDetection)</h3>
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-render"></div>app.component.ts — NgZone</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-typescript">import { Component, NgZone } from '@angular/core'
+
+@Component({ selector: 'app-root', standalone: true, template: `...` })
+export class AppComponent {
+  status = ''
+
+  constructor(private zone: NgZone) {
+    window.electronAPI.onMenuSave(() =&gt; {
+      this.zone.run(() =&gt; {
+        this.status = 'Saving...'
+      })
+    })
+  }
+}</code></pre>
+    </div>
+
+    <h3>Signal Pattern (ChangeDetectionStrategy.OnPush)</h3>
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-render"></div>app.component.ts — Signals</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-typescript">import { Component, signal, ChangeDetectionStrategy } from '@angular/core'
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `{{ status() }}`,
+})
+export class AppComponent {
+  status = signal('')
+
+  constructor() {
+    window.electronAPI.onMenuSave(() =&gt; {
+      this.status.set('Saving...')
+    })
+  }
+}</code></pre>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-icon"><i data-lucide="info"></i></div>
+      <div>
+        Signals notify Angular โดยตรง — ไม่ต้องการ zone และทำงานได้ถูกต้องแม้ใน IPC callback
+        เป็น pattern ที่ Angular team แนะนำสำหรับ Electron
+      </div>
+    </div>
+
+    <h3>Production Build</h3>
+    <div class="code-block-wrap">
+      <div class="code-block-header">
+        <div class="code-file-name"><div class="file-dot dot-json"></div>package.json scripts</div>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code class="language-json">{
+  "scripts": {
+    "dev":        "electron-vite dev",
+    "build":      "electron-vite build",
+    "dist:mac":   "npm run build && electron-builder --mac",
+    "dist:win":   "npm run build && electron-builder --win",
+    "dist:linux": "npm run build && electron-builder --linux"
+  }
+}</code></pre>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Pattern</th><th>เมื่อไหร่ใช้</th><th>ข้อดี</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>NgZone.run()</td><td>Default change detection, legacy code</td><td>ไม่ต้องเปลี่ยน pattern เดิม</td></tr>
+          <tr><td>signal() + OnPush</td><td>Component ใหม่, performance critical</td><td>ง่าย, ไม่ง้อ zone, future-proof</td></tr>
+          <tr><td>async/await invoke</td><td>One-time request-response</td><td>ส่งคืน Promise — Angular รู้ผ่าน zone auto</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="checkpoint" style="background: linear-gradient(135deg, rgba(71,132,143,0.12), rgba(159,234,249,0.08)); border-color: rgba(159,234,249,0.3);">
+      <div class="checkpoint-icon" style="color: var(--electron-cyan)"><i data-lucide="graduation-cap"></i></div>
+      <div>
+        <h4 style="color: var(--electron-cyan)">Workshop เรียนรู้ครบแล้ว!</h4>
+        <ul>
+          <li>Electron Architecture: Main, Renderer, Preload</li>
+          <li>IPC ด้วย invoke/handle อย่างปลอดภัย</li>
+          <li>Angular Service pattern สำหรับ IPC</li>
+          <li>Signal + OnPush สำหรับ reactive UI ใน Electron</li>
+          <li>Packaging และ distribute ด้วย electron-builder</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px; padding:32px; background: var(--bg-card); border: 1px solid var(--border); border-radius:16px;">
+      <div class="completion-icon"><i data-lucide="sparkles"></i></div>
+      <h3 style="font-size:22px; margin:0 0 8px">Workshop เสร็จสิ้น!</h3>
+      <p style="max-width:440px; margin:0 auto 20px; font-size:15px; color:var(--text-secondary)">
+        ยินดีด้วย! เรียนรู้ Electron + Angular ครบแล้ว
+        ลองสร้าง desktop app ของตัวเองดูนะ
+      </p>
+      <button class="start-btn" onclick="goTo(0)" style="margin:0">← กลับหน้าแรก</button>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goTo(7)">← Module 7</button>
+      <button class="nav-btn" disabled><i data-lucide="graduation-cap"></i> จบแล้ว!</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>
